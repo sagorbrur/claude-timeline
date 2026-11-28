@@ -1,0 +1,11 @@
+{
+  "name": "claude-session-timeline",
+  "owner": { "name": "sagorbrur" },
+  "plugins": [
+    {
+      "name": "session-timeline",
+      "source": "./",
+      "description": "Build an HTML timeline of every request, tool call, command and subagent in a Claude Code session."
+    }
+  ]
+}

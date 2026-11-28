@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+# generated pages can contain private session data
+claude-timelines/
+session_timelines/
+*.html

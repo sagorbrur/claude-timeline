@@ -1,0 +1,110 @@
+# cc-timeline
+
+See what Claude actually did in a Claude Code session.
+
+Claude Code saves every session as a log file. `cc-timeline` turns those logs into a single HTML page per session. The page shows every request you made, followed by each action Claude took: shell commands, file reads and edits, browser steps, web searches and subagents, each with its timing, full input and output.
+
+It comes two ways, built from the same script:
+
+- **`cc-timeline` command.** Runs anywhere with Python 3.8+. It needs no dependencies and no Claude.
+- **`session-timeline` skill / plugin.** Ask Claude "show me a timeline of this session" and it runs the script for you.
+
+## What the page shows
+
+Each page has two tabs.
+
+**Overview**: the big picture.
+- **Totals:** requests, actions, tool run time, session span, failures, and the cost estimate the log recorded.
+- **Activity over time:** one bar per 15 min, hour, day or week, depending on the session's length. Each bar is colored by action type.
+- **Breakdowns:** actions and time by type, most used tools, most touched files, slowest actions, and the requests that took the most work.
+- **Cross-filtering:** click any bar, tool, file or request to filter the whole page. Active filters show as chips you can remove. "▶ Replay these" plays back just the filtered actions.
+- **Actions table:** searchable and sortable by time, tool or duration. Click a row for the full input and output. Step through with ←/→, or jump to that moment in the replay.
+
+**Replay**: play the session back like a video.
+- **Layout:** the conversation for the current request builds up on the left while each action appears as a large card with its input and output. The next few steps are listed below the card.
+- **Controls:** play or pause, choose 1×, 3× or 10× speed, step one action at a time, jump between requests, or drag the scrubber. On the scrubber each tick is one action: its color is the action type, its height is how long it took, and red means it failed.
+- **Options:** "failures only" and "skip bookkeeping" (task lists, tool loading).
+- **Subagents:** their actions are included and marked "inside subagent".
+- **Links:** the address bar updates as you move, so a link opens the page at that exact action.
+
+**Keys:** Space play/pause · ←/→ step · `[` `]` previous/next request · Home/End · `R` replay · `O` overview · `/` search.
+
+The page is one self-contained HTML file with no network requests. It works in light and dark mode and on phones. It stays fast on large sessions: a 485 MB log with 12,500 actions builds in about 4 s and opens in under a second.
+
+## Install
+
+### Command line
+
+```bash
+pipx install git+https://github.com/<you>/claude-session-timeline
+```
+
+You can also skip installing it. It is one file:
+
+```bash
+python3 skills/session-timeline/scripts/cc_timeline.py --help
+```
+
+### Claude Code plugin (skill)
+
+```
+/plugin marketplace add <you>/claude-session-timeline
+/plugin install session-timeline@claude-session-timeline
+```
+
+Or copy `skills/session-timeline/` into `~/.claude/skills/` (for all projects) or `<project>/.claude/skills/` (for one project).
+
+## Use
+
+Run these inside a folder where you have used Claude Code.
+
+| Command | What it does |
+|---|---|
+| `cc-timeline` | list this project's sessions (id, date, size, title) |
+| `cc-timeline --latest` | build the newest session |
+| `cc-timeline 279727dc` | build one session by id prefix |
+| `cc-timeline path/to/session.jsonl` | build from a log file directly |
+| `cc-timeline --all` | build every session, plus an index page |
+| `cc-timeline --list-projects` | list every project that has logs |
+| `cc-timeline -p ~/code/other --latest` | use another project |
+| `cc-timeline --latest --open` | also open the page in your browser |
+
+Pages go to `~/claude-timelines/<project>/` by default; change it with `-o DIR`. `--max-chars N` sets how much of each input and output is kept (default 2,500 characters). Images show as `[image]`.
+
+With the skill installed, you can instead say "visualize what you did in this session", "make a redacted timeline of yesterday's session I can share", or "which commands failed in my last session?"
+
+## Sharing safely
+
+A timeline contains everything in the session, including commands, file contents, page text and tool output. That can include API keys, passwords, emails and private data. **Don't share an unredacted page.**
+
+```bash
+cc-timeline --latest --redact --redact-term "Your Full Name" --redact-term "Client Co"
+```
+
+`--redact` hides, as far as it can:
+
+- API keys and tokens (Anthropic, OpenAI, GitHub, GitLab, Slack, AWS, Google, Hugging Face, npm, Stripe), JWTs, Bearer tokens and private key blocks
+- `password=`, `token:`, `api_key=`-style values, and passwords in URLs (`user:pass@host`)
+- email addresses
+- your home folder path and your system user name
+- your git `user.name` and `user.email`
+
+Anything else, such as your full name, a client's name or a project codename, needs `--redact-term`. Redaction works by pattern matching, so it will miss some things. **Read through the page before you share it.**
+
+## How it works
+
+Claude Code writes each session to `~/.claude/projects/<project-path-with-dashes>/<session-id>.jsonl`, and subagents to `<session-id>/subagents/agent-*.jsonl`. `CLAUDE_CONFIG_DIR` is respected. The script reads the file line by line, so memory stays low on large logs. It pairs each tool call with its result to get the duration and output, groups the calls under the request that triggered them, and embeds the result as JSON in the page.
+
+**Compatibility:** the log format is internal to Claude Code and not a stable API. This was tested with Claude Code 2.1.x. Unknown entries and malformed lines are skipped. The Claude Code version each page was built from is printed at its bottom. If a newer version breaks something, please open an issue with that version.
+
+## Development
+
+```bash
+python3 -m unittest discover -s tests
+```
+
+The CLI and the skill share one file, `skills/session-timeline/scripts/cc_timeline.py`; `pyproject.toml` installs it as the `cc-timeline` command.
+
+## License
+
+MIT

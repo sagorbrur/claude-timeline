@@ -1,0 +1,8 @@
+{
+  "name": "session-timeline",
+  "version": "0.2.0",
+  "description": "Build an HTML timeline of every request, tool call, command and subagent in a Claude Code session.",
+  "author": { "name": "sagorbrur" },
+  "license": "MIT",
+  "keywords": ["timeline", "visualization", "session", "logs", "audit"]
+}
