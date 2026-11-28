@@ -513,6 +513,9 @@ def build_index(built, out_dir, project_label):
     page = (INDEX_TEMPLATE.replace("__PROJECT__", html.escape(project_label))
             .replace("__ROWS__", "\n".join(items) or "<p>No sessions built yet.</p>"))
     out = Path(out_dir) / "index.html"
+    if out.exists() and INDEX_MARK not in out.read_text(encoding="utf-8", errors="replace")[:2000]:
+        # never overwrite an index.html that cc-timeline did not make (e.g. -o pointed at a website folder)
+        out = Path(out_dir) / "cc-timeline-index.html"
     out.write_text(page, encoding="utf-8")
     return out
 
@@ -1133,7 +1136,9 @@ renderOverview();
 </script></body></html>
 """
 
+INDEX_MARK = "<!-- made by cc-timeline -->"
 INDEX_TEMPLATE = r"""<!doctype html>
+<!-- made by cc-timeline -->
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Session Timelines</title>
 <style>

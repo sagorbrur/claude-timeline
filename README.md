@@ -104,7 +104,26 @@ Pages go to `~/claude-timelines/<project>/` by default; change it with `-o DIR`.
 
 With the skill installed, you can instead say "visualize what you did in this session", "make a redacted timeline of yesterday's session I can share", or "which commands failed in my last session?"
 
-## Sharing safely
+## Privacy and safety
+
+### Your data stays on your computer
+
+cc-timeline only reads your local Claude Code logs and writes HTML files. Nothing else happens to your data.
+
+- **Logs are read only.** It reads the session logs in `~/.claude/projects/` and never changes, moves or deletes them.
+- **Writes stay in the output folder.** By default that's `~/claude-timelines/<project>/`, or the folder you pass with `-o`. It writes one `<session-id>.html` per session, an `index.html` and a small `.cc-timeline.json` that tracks what it has built. It never overwrites an `index.html` it didn't make; in that case it writes `cc-timeline-index.html` instead.
+- **No network.** Neither the script nor the pages it makes send data anywhere or load anything from the internet. Everything works offline.
+- **Nothing is deleted.** The tool has no code that deletes files.
+- **Runs no other programs**, except `git config --global` with `--redact` (to read your git name and email so they can be hidden) and your default browser with `--open`.
+
+### Safe to install and run
+
+- **Small and readable.** It's one Python file using only the standard library, with no dependencies to install. You can read all of it before running it.
+- **Nothing runs in the background.** The plugin adds a skill and nothing else: no hooks, no background servers, nothing that runs automatically. Claude runs the script only when you ask for a timeline.
+- **Pages are static and self-contained.** Text from your sessions is shown as plain text, so HTML or scripts that appear in a session can't run in the page.
+- **Building a page and opening it is safe;** the only risk is in sharing it (see below).
+
+### Sharing a timeline
 
 A timeline contains everything in the session, including commands, file contents, page text and tool output. That can include API keys, passwords, emails and private data. **Don't share an unredacted page.**
 

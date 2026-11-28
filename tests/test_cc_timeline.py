@@ -215,6 +215,27 @@ class TestCli(Base):
         self.assertIn(SID + ".html", index)
         self.assertIn("Demo session", index)
 
+    def test_does_not_overwrite_foreign_index(self):
+        out = self.root / "site"
+        out.mkdir()
+        (out / "index.html").write_text("<html>my own website</html>")
+        self.run_cli("-p", "/work/demo", "--latest", "-o", str(out))
+        self.assertEqual((out / "index.html").read_text(), "<html>my own website</html>")
+        self.assertTrue((out / "cc-timeline-index.html").exists())
+        # its own index is reused on the next run
+        out2 = self.root / "out4"
+        self.run_cli("-p", "/work/demo", "--latest", "-o", str(out2))
+        self.run_cli("-p", "/work/demo", "--latest", "-o", str(out2))
+        self.assertFalse((out2 / "cc-timeline-index.html").exists())
+
+    def test_logs_are_never_changed(self):
+        log = self.proj / (SID + ".jsonl")
+        before = {p: p.read_bytes() for p in self.root.joinpath("projects").rglob("*") if p.is_file()}
+        self.run_cli("-p", "/work/demo", "--all", "--redact", "-o", str(self.root / "out5"))
+        after = {p: p.read_bytes() for p in self.root.joinpath("projects").rglob("*") if p.is_file()}
+        self.assertEqual(before, after)
+        self.assertTrue(log.exists())
+
     def test_build_from_path(self):
         out = self.root / "out2"
         code, _ = self.run_cli(str(self.proj / (SID + ".jsonl")), "-o", str(out))
