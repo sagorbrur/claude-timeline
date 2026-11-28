@@ -144,7 +144,7 @@ class TestParsing(Base):
     def test_categories(self):
         self.assertEqual(ct.category("Bash"), "shell")
         self.assertEqual(ct.category("Edit"), "edit")
-        self.assertEqual(ct.category("mcp__Blender__execute_blender_code"), "blender")
+        self.assertEqual(ct.category("mcp__Blender__execute_blender_code"), "connector")
         self.assertEqual(ct.category("mcp__ccd_turn__update_plan"), "app")
         self.assertEqual(ct.category("mcp__someserver__do"), "connector")
         self.assertEqual(ct.category("Mystery"), "other")

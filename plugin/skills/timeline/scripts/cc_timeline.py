@@ -105,7 +105,7 @@ def clip(s, n):
 
 CATEGORIES = {
     "shell": "Shell commands", "read": "Read & search files", "edit": "Edit & write files",
-    "blender": "Blender", "browser": "Browser", "agent": "Subagents", "web": "Web search",
+    "browser": "Browser", "agent": "Subagents", "web": "Web search",
     "connector": "Connectors", "app": "App bookkeeping", "other": "Other",
 }
 
@@ -118,8 +118,6 @@ def category(name):
         return "read"
     if name in ("Edit", "Write", "MultiEdit", "NotebookEdit"):
         return "edit"
-    if name.startswith("mcp__Blender__") or name.startswith("mcp__blender__"):
-        return "blender"
     if name.startswith(("mcp__claude-in-chrome__", "mcp__Claude_Browser__", "mcp__playwright__",
                         "mcp__puppeteer__", "mcp__chrome-devtools__")):
         return "browser"
@@ -137,7 +135,7 @@ def category(name):
     return "other"
 
 
-SERVER_NAMES = {"claude-in-chrome": "Chrome", "Claude_Browser": "Pane", "Blender": "Blender",
+SERVER_NAMES = {"claude-in-chrome": "Chrome", "Claude_Browser": "Pane",
                 "terminal": "Term", "visualize": "Widget", "scheduled-tasks": "Sched"}
 
 
@@ -639,12 +637,12 @@ TEMPLATE = r"""<!doctype html>
 <title>__TITLE__ · Timeline</title>
 <style>
 :root{--bg:#f6f5f2;--panel:#fff;--ink:#1d1d1b;--mute:#6b6a66;--faint:#9b9993;--line:#e4e2dc;--hover:#f0eee9;--sel:#e8eefc;--accent:#2f6fd6;
---shell:#2f6fd6;--read:#6b7a8f;--edit:#c2410c;--blender:#e08a00;--browser:#0e9f6e;--agent:#8b3fd9;
+--shell:#2f6fd6;--read:#6b7a8f;--edit:#c2410c;--browser:#0e9f6e;--agent:#8b3fd9;
 --web:#0891b2;--app:#a3a19b;--connector:#c0267a;--other:#57534e;--err:#d92d20;--mono:ui-monospace,SFMono-Regular,Menlo,monospace}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141413;--panel:#1d1d1b;--ink:#ecebe7;--mute:#9a9893;--faint:#6f6d68;--line:#2e2d2a;--hover:#262522;--sel:#1f2a44;--accent:#6aa0ff;
---shell:#6aa0ff;--read:#9aa8bb;--edit:#ff8a4c;--blender:#ffb232;--browser:#34d399;--agent:#b78af5;--web:#38c6e6;--app:#6f6d68;--connector:#f062a8;--other:#a8a29e;--err:#ff6b5e}}
+--shell:#6aa0ff;--read:#9aa8bb;--edit:#ff8a4c;--browser:#34d399;--agent:#b78af5;--web:#38c6e6;--app:#6f6d68;--connector:#f062a8;--other:#a8a29e;--err:#ff6b5e}}
 :root[data-theme=dark]{--bg:#141413;--panel:#1d1d1b;--ink:#ecebe7;--mute:#9a9893;--faint:#6f6d68;--line:#2e2d2a;--hover:#262522;--sel:#1f2a44;--accent:#6aa0ff;
---shell:#6aa0ff;--read:#9aa8bb;--edit:#ff8a4c;--blender:#ffb232;--browser:#34d399;--agent:#b78af5;--web:#38c6e6;--app:#6f6d68;--connector:#f062a8;--other:#a8a29e;--err:#ff6b5e}
+--shell:#6aa0ff;--read:#9aa8bb;--edit:#ff8a4c;--browser:#34d399;--agent:#b78af5;--web:#38c6e6;--app:#6f6d68;--connector:#f062a8;--other:#a8a29e;--err:#ff6b5e}
 *{box-sizing:border-box}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;flex-direction:column}
@@ -807,7 +805,7 @@ tr.err td.s{color:var(--err)}
 <script id="data" type="application/json">__DATA__</script>
 <script>
 const D = JSON.parse(document.getElementById('data').textContent);
-const CATS = {shell:'Shell commands',read:'Read & search',edit:'Edit & write',blender:'Blender',browser:'Browser',
+const CATS = {shell:'Shell commands',read:'Read & search',edit:'Edit & write',browser:'Browser',
   agent:'Subagents',web:'Web',connector:'Connectors',app:'App bookkeeping',other:'Other'};
 const css = n => getComputedStyle(document.documentElement).getPropertyValue('--'+n).trim();
 const $ = (t, cls, txt) => { const e = document.createElement(t); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
