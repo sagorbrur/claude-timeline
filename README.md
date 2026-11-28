@@ -2,6 +2,16 @@
 
 See what Claude actually did in a Claude Code session.
 
+**Overview:** totals, charts, and filters that apply to the whole page
+
+![Overview tab: charts of the session's actions, with clicks that filter the page and open an action's details](docs/overview.gif)
+
+**Replay:** play the session back step by step
+
+![Replay tab: the conversation builds up on the left while each action plays as a card, with play, speed and a scrubber](docs/replay.gif)
+
+<sub>The GIFs show a made-up demo session ("todo-app"), not a real one.</sub>
+
 Claude Code saves every session as a log file. `cc-timeline` turns those logs into a single HTML page per session. The page shows every request you made, followed by each action Claude took: shell commands, file reads and edits, browser steps, web searches and subagents, each with its timing, full input and output.
 
 It comes two ways, built from the same script:
@@ -125,7 +135,6 @@ python3 -m unittest discover -s tests
 ```
 
 The CLI and the skill share one file, `skills/session-timeline/scripts/cc_timeline.py`; `pyproject.toml` installs it as the `cc-timeline` command.
-
 ## License
 
 MIT

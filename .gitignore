@@ -9,3 +9,5 @@ venv/
 claude-timelines/
 session_timelines/
 *.html
+# local helper scripts (demo session, GIF recording), not shared
+dev/
