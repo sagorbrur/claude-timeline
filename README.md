@@ -69,6 +69,27 @@ Run these inside a folder where you have used Claude Code.
 | `cc-timeline -p ~/code/other --latest` | use another project |
 | `cc-timeline --latest --open` | also open the page in your browser |
 
+### Which sessions it finds
+
+Claude Code files each session under the folder it was **started in**. Its logs go to `~/.claude/projects/<that folder's path, with every non-letter/digit turned into "-">/`.
+
+- **Without `-p`:** cc-timeline uses the sessions of the folder you run it in. If that folder has none, it tries the nearest parent folder that does. If none of them have sessions, it stops and says so; it does not guess another project.
+- **With `-p <folder>`:** it uses that folder's sessions. You can pass your project folder, or the log folder under `~/.claude/projects/` directly.
+- **A `.jsonl` path** works too, for any single session.
+
+For example, if you started Claude Code in `~/code/my-app` but you're now in another folder:
+
+```bash
+cc-timeline --list-projects                 # find the folder
+cc-timeline -p ~/code/my-app                # list its sessions
+cc-timeline -p ~/code/my-app --latest       # build the newest one
+cc-timeline -p ~/.claude/projects/-home-me-code-my-app --all   # same project, by log folder
+```
+
+If you run the script from this repo (`python3 skills/session-timeline/scripts/cc_timeline.py …`), you'll usually need `-p`, because this repo's folder is rarely where your sessions were started.
+
+### Output
+
 Pages go to `~/claude-timelines/<project>/` by default; change it with `-o DIR`. `--max-chars N` sets how much of each input and output is kept (default 2,500 characters). Images show as `[image]`.
 
 With the skill installed, you can instead say "visualize what you did in this session", "make a redacted timeline of yesterday's session I can share", or "which commands failed in my last session?"

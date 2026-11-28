@@ -15,6 +15,15 @@ Examples:
   cc-timeline --all                build every session of the project
   cc-timeline --latest --redact    hide likely secrets, emails and home paths
   cc-timeline --list-projects      list every project that has logs
+  cc-timeline -p ~/code/my-app --latest
+                                   newest session of another project folder
+  cc-timeline -p ~/.claude/projects/-home-me-code-my-app --all
+                                   -p also takes the log folder itself
+
+Which sessions: without -p, cc-timeline uses the sessions of the folder you
+run it in (or the nearest parent folder that has sessions). A session belongs
+to the folder Claude Code was started in. If the current folder has none, pass
+-p with that folder, or find it with --list-projects.
 
 Only the Python standard library is used. Python 3.8+.
 """
