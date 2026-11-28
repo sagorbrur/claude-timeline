@@ -1,10 +1,11 @@
 {
-  "name": "claude-session-timeline",
+  "name": "cc-timeline",
   "owner": { "name": "sagorbrur" },
+  "description": "cc-timeline: see what Claude did in a Claude Code session, as an HTML timeline you can filter and replay.",
   "plugins": [
     {
-      "name": "session-timeline",
-      "source": "./",
+      "name": "cc-timeline",
+      "source": "./plugin",
       "description": "Build an HTML timeline of every request, tool call, command and subagent in a Claude Code session."
     }
   ]

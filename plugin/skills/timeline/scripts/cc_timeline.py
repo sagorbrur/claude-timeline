@@ -37,7 +37,7 @@ import sys
 import webbrowser
 from pathlib import Path
 
-__version__ = "0.2.0"
+__version__ = "0.3.0"
 TESTED_CLAUDE_CODE = "2.1.x"
 
 

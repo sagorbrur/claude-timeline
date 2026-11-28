@@ -8,7 +8,7 @@ import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "skills/session-timeline/scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "plugin/skills/timeline/scripts"))
 import cc_timeline as ct  # noqa: E402
 
 SID = "11111111-2222-3333-4444-555555555555"

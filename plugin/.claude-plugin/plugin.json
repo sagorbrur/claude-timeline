@@ -1,0 +1,11 @@
+{
+  "name": "cc-timeline",
+  "version": "0.3.0",
+  "description": "Build an HTML timeline of every request, tool call, command and subagent in a Claude Code session. Runs locally; sends nothing anywhere.",
+  "author": { "name": "sagorbrur" },
+  "homepage": "https://github.com/sagorbrur/claude-timeline",
+  "repository": "https://github.com/sagorbrur/claude-timeline",
+  "license": "MIT",
+  "icon": ".claude-plugin/icon.png",
+  "keywords": ["timeline", "visualization", "session", "logs", "audit", "replay"]
+}

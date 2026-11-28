@@ -1,5 +1,5 @@
 ---
-name: session-timeline
+name: timeline
 description: Build an HTML timeline of what Claude did in a Claude Code session — every request, tool call, shell command, file edit, browser step and subagent, with timing, inputs and outputs. Use when the user asks to see, visualize, review, audit or replay what Claude did in this or a past session, which commands ran, where time went, or what failed, or wants a shareable (redacted) record of a session.
 ---
 

@@ -17,7 +17,7 @@ Claude Code saves every session as a log file. `cc-timeline` turns those logs in
 It comes two ways, built from the same script:
 
 - **`cc-timeline` command.** Runs anywhere with Python 3.8+. It needs no dependencies and no Claude.
-- **`session-timeline` skill / plugin.** Ask Claude "show me a timeline of this session" and it runs the script for you.
+- **`cc-timeline` plugin (skill).** Ask Claude "show me a timeline of this session" and it runs the script for you.
 
 ## What the page shows
 
@@ -52,17 +52,21 @@ pipx install git+https://github.com/sagorbrur/claude-timeline
 You can also skip installing it. It is one file:
 
 ```bash
-python3 skills/session-timeline/scripts/cc_timeline.py --help
+python3 plugin/skills/timeline/scripts/cc_timeline.py --help
 ```
 
 ### Claude Code plugin (skill)
 
 ```
 /plugin marketplace add sagorbrur/claude-timeline
-/plugin install session-timeline@claude-session-timeline
+/plugin install cc-timeline@cc-timeline
 ```
 
-Or copy `skills/session-timeline/` into `~/.claude/skills/` (for all projects) or `<project>/.claude/skills/` (for one project).
+Then ask Claude for a timeline in your own words, or run `/cc-timeline:timeline`.
+
+If you installed an earlier version under the old name (`session-timeline@claude-session-timeline`), uninstall it and remove that marketplace first.
+
+Or copy `plugin/skills/timeline/` into `~/.claude/skills/` (for all projects) or `<project>/.claude/skills/` (for one project).
 
 ## Use
 
@@ -96,7 +100,7 @@ cc-timeline -p ~/code/my-app --latest       # build the newest one
 cc-timeline -p ~/.claude/projects/-home-me-code-my-app --all   # same project, by log folder
 ```
 
-If you run the script from this repo (`python3 skills/session-timeline/scripts/cc_timeline.py …`), you'll usually need `-p`, because this repo's folder is rarely where your sessions were started.
+If you run the script from this repo (`python3 plugin/skills/timeline/scripts/cc_timeline.py …`), you'll usually need `-p`, because this repo's folder is rarely where your sessions were started.
 
 ### Output
 
@@ -153,7 +157,10 @@ Claude Code writes each session to `~/.claude/projects/<project-path-with-dashes
 python3 -m unittest discover -s tests
 ```
 
-The CLI and the skill share one file, `skills/session-timeline/scripts/cc_timeline.py`; `pyproject.toml` installs it as the `cc-timeline` command.
+The CLI and the skill share one file, `plugin/skills/timeline/scripts/cc_timeline.py`; `pyproject.toml` installs it as the `cc-timeline` command.
+
+The repo layout: `plugin/` is the Claude Code plugin (manifest, icon, skill and script), `.claude-plugin/marketplace.json` lists it, and `docs/`, `tests/` and `pyproject.toml` stay outside the plugin folder.
+
 ## License
 
 MIT
