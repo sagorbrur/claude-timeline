@@ -36,7 +36,7 @@ The page is one self-contained HTML file with no network requests. It works in l
 ### Command line
 
 ```bash
-pipx install git+https://github.com/<you>/claude-session-timeline
+pipx install git+https://github.com/sagorbrur/claude-timeline
 ```
 
 You can also skip installing it. It is one file:
@@ -48,7 +48,7 @@ python3 skills/session-timeline/scripts/cc_timeline.py --help
 ### Claude Code plugin (skill)
 
 ```
-/plugin marketplace add <you>/claude-session-timeline
+/plugin marketplace add sagorbrur/claude-timeline
 /plugin install session-timeline@claude-session-timeline
 ```
 
